@@ -1,5 +1,4 @@
 #!/bin/zsh
-# Abre kitty al iniciar sesión tras encender/reiniciar el Mac y lo centra en la pantalla.
 open -a kitty
 for i in {1..40}; do
   osascript -e 'tell application "System Events" to exists window 1 of process "kitty"' 2>/dev/null | grep -q true && break

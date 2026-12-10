@@ -1,12 +1,9 @@
 #!/bin/zsh
-# Enlaza los dotfiles en su sitio. Lo que ya exista se guarda como <archivo>.backup-<fecha>.
-# Uso: ./install.sh            -> solo enlaces
-#      ./install.sh --brew     -> además instala los paquetes del Brewfile
 set -e
 DOT=${0:A:h}
 STAMP=$(date +%Y%m%d-%H%M%S)
 
-link() {  # link <origen en el repo> <destino>
+link() {
   local src=$DOT/$1 dst=$2
   mkdir -p ${dst:h}
   if [[ -L $dst && ${dst:A} == ${src:A} ]]; then
@@ -25,7 +22,6 @@ if [[ $1 == --brew ]]; then
   brew bundle --file=$DOT/Brewfile
 fi
 
-# Homebrew deja algunas carpetas con escritura para el grupo y compinit las marca como inseguras
 if command -v brew >/dev/null; then
   for d in $(brew --prefix)/share $(brew --prefix)/share/zsh $(brew --prefix)/share/zsh/site-functions; do
     [[ -d $d ]] && chmod go-w $d
@@ -33,8 +29,7 @@ if command -v brew >/dev/null; then
   echo "permisos de $(brew --prefix)/share corregidos"
 fi
 
-# oh-my-zsh y los plugins de fuera (como ML4W); el .zshrc es el de este repo, no el que trae oh-my-zsh
-clone() {  # clone <repo> <destino>
+clone() {
   [[ -d $2 ]] && { echo "ok      $2"; return }
   git clone -q --depth 1 $1 $2 && echo "clonado $2"
 }
@@ -52,7 +47,6 @@ link glain/gifs                 ~/.config/glain/gifs
 link bin/lainfetch              ~/.local/bin/lainfetch
 link bin/kitty-boot             ~/.local/bin/kitty-boot
 
-# El LaunchAgent lleva rutas absolutas, así que se genera con el $HOME de este Mac.
 plist=~/Library/LaunchAgents/com.crpd.kitty-boot.plist
 new=$(sed "s#__HOME__#$HOME#g" $DOT/launchagents/com.crpd.kitty-boot.plist)
 if [[ ! -f $plist || $(<$plist) != $new ]]; then

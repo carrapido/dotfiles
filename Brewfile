@@ -13,3 +13,9 @@ brew "zsh-completions"
 cask "font-courier-prime"
 # Terminal (GPU, protocolo de imágenes de kitty)
 cask "kitty"
+# Claude (app de escritorio)
+cask "claude"
+# Claude Code (CLI)
+cask "claude-code"
+# Steam
+cask "steam"

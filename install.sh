@@ -60,4 +60,36 @@ else
   echo "ok      $plist"
 fi
 
+# Voz: dictado con onda en el cursor para Gentle Shell (github.com/carrapido/pi-voice)
+models=~/.local/share/whisper-models
+link voice/vocab.txt            $models/vocab.txt
+link voice/reemplazos.txt       $models/reemplazos.txt
+model=$models/ggml-large-v3-turbo-q5_0.bin
+if [[ -f $model ]]; then
+  echo "ok      $model"
+else
+  echo "bajando modelo de Whisper (~550 MB)..."
+  curl -fL --progress-bar -o $model.part https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+  mv $model.part $model
+  echo "modelo  $model"
+fi
+for cmd in ffmpeg whisper-server; do
+  command -v $cmd >/dev/null || echo "aviso   falta $cmd: corre ./install.sh --brew"
+done
+if command -v gentle-shell >/dev/null; then
+  loose=~/.gentle-shell/agent/extensions/voice-input.ts
+  if [[ -f $loose ]]; then
+    mv $loose $loose.backup-$STAMP
+    echo "backup  $loose -> $loose.backup-$STAMP"
+  fi
+  if gentle-shell list 2>/dev/null | grep -q carrapido/pi-voice; then
+    echo "ok      pi-voice"
+  else
+    gentle-shell install git:github.com/carrapido/pi-voice
+    echo "paquete pi-voice"
+  fi
+else
+  echo "aviso   instala Gentle Shell y luego: gentle-shell install git:github.com/carrapido/pi-voice"
+fi
+
 echo "\nListo. Abre una ventana nueva de kitty para ver los cambios."

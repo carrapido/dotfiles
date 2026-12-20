@@ -14,6 +14,7 @@ Configuración de terminal para macOS con temática de *Serial Experiments Lain*
 | `bin/lainfetch` | `~/.local/bin/` | fastfetch + un GIF al azar, animado por kitty sin bloquear el prompt |
 | `bin/kitty-boot` | `~/.local/bin/` | abre kitty centrado al iniciar sesión |
 | `launchagents/` | `~/Library/LaunchAgents/` | lanza `kitty-boot` al iniciar sesión |
+| `voice/` | `~/.local/share/whisper-models/` | `vocab.txt` (palabras que Whisper debe escribir bien) y `reemplazos.txt` (`lo que entiende => lo que querés`) para el dictado por voz |
 | `Brewfile` | — | paquetes de Homebrew |
 
 ## Instalación
@@ -25,6 +26,12 @@ cd ~/dotfiles
 ```
 
 `install.sh` crea enlaces simbólicos desde tu `$HOME` a este repo, así que lo que edites en `~/.config/...` queda en el repo. Si ya existe un archivo, lo guarda como `<archivo>.backup-<fecha>`. Puedes ejecutarlo las veces que quieras.
+
+## Voz en Gentle Shell
+
+`install.sh` deja listo el dictado por voz con onda en el cursor ([pi-voice](https://github.com/carrapido/pi-voice)): baja el modelo de Whisper (~550 MB) si falta e instala el paquete con `gentle-shell install git:github.com/carrapido/pi-voice`. Necesita `ffmpeg` y `whisper-cpp` del `Brewfile` (`./install.sh --brew`).
+
+En el prompt de Gentle Shell: mantené **espacio** para hablar, soltalo para insertar el texto, **Esc** cancela. `/voice doctor` revisa qué falta.
 
 ## Atajos de la terminal
 

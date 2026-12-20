@@ -1,0 +1,5 @@
+Che, hoy hice deploy y el commit quedó fire. Está todo chill, no hay drama.
+Uso Claude Code, el harness de Anthropic. Claude Code me arregló el bug; con Claude Code hice el refactor.
+Probé Piper con el Gentleman, la vibe es buena, literally top tier.
+Hice un pull request, el build pasó, merge y ship it. Bro, that's so cringe, lowkey funciona.
+Uso Whisper, la terminal, el prompt, el feedback, el debug, el workaround.

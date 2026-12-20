@@ -1,0 +1,9 @@
+# Reemplazos después de transcribir: `lo que entiende => lo que querés`
+# Sin distinguir mayúsculas, solo palabras completas. Se recarga en cada dictado.
+Cloud Code => Claude Code
+Clod Code => Claude Code
+Claud Code => Claude Code
+Cloud Opus => Claude Opus
+Cloud Sonnet => Claude Sonnet
+Antropic => Anthropic
+Peeper => Piper
